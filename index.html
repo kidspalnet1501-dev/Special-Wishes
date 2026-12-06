@@ -1,0 +1,105 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#fff0f4">
+<title>WishBloom — Birthday Card Maker</title>
+<style>
+:root{--pink:#d94f7b;--wine:#87324f;--ink:#493440;--muted:#886c79;--paper:#fffafb;--line:#f2d5df}
+*{box-sizing:border-box}body{margin:0;color:var(--ink);font-family:Arial,sans-serif;background:linear-gradient(135deg,#fff8f7,#ffe8ef 60%,#fff4e9)}
+header{padding:22px 5vw;display:flex;justify-content:space-between;align-items:center;gap:15px;border-bottom:1px solid #ffffffaa}
+.brand{font: bold 25px Georgia,serif;color:var(--wine)}.brand span{color:var(--pink)}
+nav{font-size:13px;color:var(--muted)}
+main{max-width:1100px;margin:0 auto;padding:45px 22px 70px}
+.hero{text-align:center;max-width:760px;margin:0 auto 32px}.eyebrow{text-transform:uppercase;letter-spacing:3px;font-size:11px;font-weight:bold;color:var(--pink)}
+h1{font:normal clamp(38px,7vw,66px)/1.06 Georgia,serif;color:var(--wine);margin:13px 0}
+.hero p{color:var(--muted);font-size:17px;line-height:1.65}
+.layout{display:grid;grid-template-columns:1fr 1fr;gap:22px;align-items:start}
+.panel{background:#ffffffd9;border:1px solid white;border-radius:24px;padding:23px;box-shadow:0 16px 45px #9c526018}
+h2{font:normal 25px Georgia,serif;color:var(--wine);margin:0 0 17px}
+label{display:block;font-size:13px;font-weight:bold;margin:14px 0 7px}
+input,textarea,select{width:100%;border:1px solid var(--line);border-radius:12px;background:#fffdfd;padding:12px 13px;color:var(--ink);font:15px Arial;outline:none}
+textarea{min-height:90px;resize:vertical}input:focus,textarea:focus,select:focus{border-color:var(--pink)}
+.templates{display:grid;grid-template-columns:repeat(3,1fr);gap:9px}
+.template{border:2px solid transparent;border-radius:14px;padding:9px;background:#fff;cursor:pointer;text-align:center;color:var(--ink);font-size:12px}
+.template.active{border-color:var(--pink);background:#fff3f7}
+.swatch{height:65px;border-radius:9px;margin-bottom:7px;display:grid;place-items:center;font-size:27px}
+.rose{background:linear-gradient(140deg,#ffe0e9,#f6a9c1)}.gold{background:linear-gradient(140deg,#fff1c9,#dfb86b)}.blue{background:linear-gradient(140deg,#d9efff,#91c5e9)}
+button{border:0;border-radius:999px;background:linear-gradient(110deg,var(--pink),var(--wine));color:white;padding:13px 19px;font-weight:bold;cursor:pointer}
+button:hover{filter:brightness(1.06);transform:translateY(-1px)}.secondary{background:white;color:var(--wine);border:1px solid var(--line)}
+.actions{display:flex;flex-wrap:wrap;gap:9px;margin-top:17px}
+.preview-wrap{position:sticky;top:15px}
+.card{min-height:390px;border-radius:22px;padding:35px 25px;display:flex;flex-direction:column;justify-content:center;align-items:center;text-align:center;box-shadow:0 14px 40px #70314c22;overflow-wrap:anywhere}
+.card.roseCard{background:radial-gradient(circle at top,#fff 0,#ffe7ee 55%,#f8b8cc 100%);color:#913b5a}
+.card.goldCard{background:linear-gradient(145deg,#fff8df,#e9c77d);color:#70501d}
+.card.blueCard{background:linear-gradient(145deg,#f1faff,#b6dff5);color:#315b78}
+.card .decor{font-size:38px;margin-bottom:18px}.card .to{font:italic 17px Georgia,serif;opacity:.8}.card h3{font:normal clamp(35px,5vw,48px) Georgia,serif;margin:13px 0}.card .message{font:17px/1.6 Georgia,serif;max-width:430px;white-space:pre-wrap}.card .from{font:italic 16px Georgia,serif;margin-top:25px}
+.tip{font-size:12px;color:var(--muted);line-height:1.55;margin-top:12px}
+footer{text-align:center;color:var(--muted);font-size:12px;padding:22px}
+@media(max-width:760px){.layout{grid-template-columns:1fr}.preview-wrap{position:static}.card{min-height:340px}header{padding:18px 20px}}
+@media print{body{background:white}.hide-print,header,.hero,.editor,footer{display:none!important}main{padding:0}.layout{display:block}.preview-wrap{position:static}.panel{border:0;box-shadow:none;padding:0}.card{min-height:95vh;box-shadow:none}}
+</style>
+</head>
+<body>
+<header><div class="brand">Wish<span>Bloom</span> ✿</div><nav>FREE ONLINE BIRTHDAY CARD MAKER</nav></header>
+<main>
+<section class="hero">
+ <div class="eyebrow">A little joy, made by you</div>
+ <h1>Make their birthday<br>feel unforgettable.</h1>
+ <p>Create a lovely, personalised birthday card in seconds. Choose a style, add your message, then download or share it. No account needed.</p>
+</section>
+<div class="layout">
+<section class="panel editor">
+ <h2>Create your card</h2>
+ <label>Choose a design</label>
+ <div class="templates">
+  <button type="button" class="template active" data-style="roseCard"><div class="swatch rose">🌷</div>Soft & romantic</button>
+  <button type="button" class="template" data-style="goldCard"><div class="swatch gold">✨</div>Golden wishes</button>
+  <button type="button" class="template" data-style="blueCard"><div class="swatch blue">🎈</div>Sky & confetti</button>
+ </div>
+ <label for="recipient">Who is the card for?</label><input id="recipient" maxlength="35" placeholder="e.g. Vishuuu" value="Someone special">
+ <label for="sender">Your name</label><input id="sender" maxlength="35" placeholder="e.g. From Saksham">
+ <label for="message">Your birthday message</label><textarea id="message" maxlength="350">Wishing you a day filled with smiles, laughter, lovely surprises and everything that makes you happy. May this year bring you beautiful memories and wonderful new beginnings!</textarea>
+ <div class="actions hide-print"><button type="button" id="download">Download card</button><button type="button" class="secondary" id="share">Share card</button></div>
+ <p class="tip">Your card is created in your browser. The details you enter are not sent to a server. Download saves a printable card; Share uses your device's sharing options when available.</p>
+</section>
+<section class="panel preview-wrap">
+ <h2 class="hide-print">Live preview</h2>
+ <div id="card" class="card roseCard">
+  <div class="decor">🌷 ✨ 🌷</div>
+  <div class="to">To Someone special</div>
+  <h3>Happy Birthday!</h3>
+  <div class="message" id="previewMessage">Wishing you a day filled with smiles, laughter, lovely surprises and everything that makes you happy. May this year bring you beautiful memories and wonderful new beginnings!</div>
+  <div class="from" id="previewFrom">With warm wishes ♡</div>
+ </div>
+ <p class="tip hide-print">Tip: Try a different design and personalise the message before downloading.</p>
+</section>
+</div>
+</main>
+<footer>WishBloom · Made for sharing happy birthday moments ♡</footer>
+<script>
+const $=id=>document.getElementById(id);
+const fields=['recipient','sender','message'];
+function update(){
+ const name=$('recipient').value.trim()||'Someone special';
+ $('card').querySelector('.to').textContent='To '+name;
+ $('previewMessage').textContent=$('message').value;
+ $('previewFrom').textContent=$('sender').value.trim()?'With love, '+$('sender').value.trim():'With warm wishes ♡';
+}
+fields.forEach(id=>$(id).addEventListener('input',update));
+document.querySelectorAll('.template').forEach(btn=>btn.addEventListener('click',()=>{
+ document.querySelectorAll('.template').forEach(b=>b.classList.remove('active'));
+ btn.classList.add('active');$('card').className='card '+btn.dataset.style;
+}));
+$('download').addEventListener('click',()=>window.print());
+$('share').addEventListener('click',async()=>{
+ const text='A birthday card made just for you! '+$('recipient').value+' — '+$('message').value;
+ if(navigator.share){try{await navigator.share({title:'A birthday wish for '+$('recipient').value,text})}catch(e){}}
+ else if(navigator.clipboard){await navigator.clipboard.writeText(text);alert('Birthday message copied! You can paste it into WhatsApp or another app.')}
+ else{alert('Use Download card to save your card, or copy the message manually.')}
+});
+update();
+</script>
+</body>
+</html>
